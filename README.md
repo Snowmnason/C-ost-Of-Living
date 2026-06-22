@@ -59,7 +59,3 @@ A positive number means affordability; negative indicates the area may be financ
 - **IRS 2024 Tax Brackets**: Federal income tax rates and standard deductions
 - **State Revenue Departments**: State income tax rates and deduction amounts
 - **SSA & CMS**: FICA tax rates and wage caps
-
-## Author
-
-Created by **Snowmanson** — [Twitch](https://www.twitch.tv/mrsnowmanman)
