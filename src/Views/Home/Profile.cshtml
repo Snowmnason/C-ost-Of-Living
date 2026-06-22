@@ -1,0 +1,164 @@
+@model CostOfLiving.Web.Models.ProfileData
+
+@{
+    ViewData["Title"] = "Profile - Cost of Living Calculator";
+}
+
+<div class="flex-1 flex flex-col items-center justify-center px-12 py-8">
+    <div class="w-full max-w-2xl mx-auto space-y-6">
+
+        <div class="text-center space-y-1">
+            <h1 class="text-4xl font-bold tracking-tight">Your Profile</h1>
+            <p class="text-base" style="color:var(--muted-foreground)">
+                Used to calculate net income, car insurance, and food costs
+            </p>
+        </div>
+
+        <div class="rounded-2xl overflow-hidden"
+             style="background-color:var(--background);border:1px solid var(--border);box-shadow:0 4px 24px rgba(0,0,0,.18)">
+            <div class="w-full p-8">
+                <form method="post" asp-action="SaveProfile" id="profile-form">
+
+                    <div class="space-y-4">
+
+                        <!-- Age -->
+                        <div>
+                            <label class="block text-xs font-medium mb-1.5" style="color:var(--muted-foreground)">Age</label>
+                            <input type="number" name="age" id="inp-age" min="18" max="120"
+                                   placeholder="Enter your age"
+                                   class="w-full px-3 py-2 rounded-lg text-sm focus:outline-none focus:ring-2"
+                                   style="background-color:var(--muted);border:1px solid var(--border);color:var(--foreground)">
+                        </div>
+
+                        <!-- Sex -->
+                        <div>
+                            <label class="block text-xs font-medium mb-1.5" style="color:var(--muted-foreground)">
+                                Sex <span style="opacity:0.6">*Used for car insurance calculations</span>
+                            </label>
+                            <select name="sex" id="sel-sex"
+                                    class="w-full px-3 py-2 rounded-lg text-sm focus:outline-none focus:ring-2"
+                                    style="background-color:var(--muted);border:1px solid var(--border);color:var(--foreground)">
+                                <option value="">Select sex</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                            </select>
+                        </div>
+
+                        <!-- Filing Status -->
+                        <div>
+                            <label class="block text-xs font-medium mb-1.5" style="color:var(--muted-foreground)">Filing Status</label>
+                            <select name="filingStatus" id="sel-filing"
+                                    class="w-full px-3 py-2 rounded-lg text-sm focus:outline-none"
+                                    style="background-color:var(--muted);border:1px solid var(--border);color:var(--foreground)">
+                                <option value="">Select filing status</option>
+                                <option value="Single">Single</option>
+                                <option value="Married Joint">Married Filing Jointly</option>
+                                <option value="Married Separate">Married Filing Separately</option>
+                                <option value="Head of Household">Head of Household</option>
+                                <option value="Qualifying Widow">Qualifying Widow(er)</option>
+                            </select>
+                        </div>
+
+                        <!-- Household Type -->
+                        <div>
+                            <label class="block text-xs font-medium mb-1.5" style="color:var(--muted-foreground)">Household Type</label>
+                            <select name="householdType" id="sel-household"
+                                    class="w-full px-3 py-2 rounded-lg text-sm focus:outline-none"
+                                    style="background-color:var(--muted);border:1px solid var(--border);color:var(--foreground)">
+                                <option value="">Select household type</option>
+                                <option value="1 Adult, 0 Kids">1 Adult, 0 Kids</option>
+                                <option value="1 Adult, 1 Kid">1 Adult, 1 Kid</option>
+                                <option value="1 Adult, 2 Kids">1 Adult, 2 Kids</option>
+                                <option value="1 Adult, 3 Kids">1 Adult, 3 Kids</option>
+                                <option value="2 Adults (1 Working), 0 Kids">2 Adults (1 Working), 0 Kids</option>
+                                <option value="2 Adults (1 Working), 1 Kid">2 Adults (1 Working), 1 Kid</option>
+                                <option value="2 Adults (1 Working), 2 Kids">2 Adults (1 Working), 2 Kids</option>
+                                <option value="2 Adults (1 Working), 3 Kids">2 Adults (1 Working), 3 Kids</option>
+                                <option value="2 Adults (Both Working), 0 Kids">2 Adults (Both Working), 0 Kids</option>
+                                <option value="2 Adults (Both Working), 1 Kid">2 Adults (Both Working), 1 Kid</option>
+                                <option value="2 Adults (Both Working), 2 Kids">2 Adults (Both Working), 2 Kids</option>
+                                <option value="2 Adults (Both Working), 3 Kids">2 Adults (Both Working), 3 Kids</option>
+                            </select>
+                        </div>
+
+                        <!-- 401(k) Contribution -->
+                        <div>
+                            <label class="block text-xs font-medium mb-1.5" style="color:var(--muted-foreground)">
+                                401(k) Contribution <span style="opacity:0.6">*Pre-tax, reduces taxable income</span>
+                            </label>
+                            <input type="hidden" name="contribution401k" id="inp-401k" value="0">
+                            <div class="flex gap-2" id="contrib-btns"></div>
+                        </div>
+
+                    </div>
+
+                    <button type="submit"
+                            class="mt-5 w-full px-4 py-2.5 text-sm font-semibold rounded-lg transition-opacity hover:opacity-90"
+                            style="background-color:var(--accent);color:white">
+                        Save Profile
+                    </button>
+
+                    <div id="saved-msg" class="hidden mt-3 p-3 rounded-lg text-sm font-medium text-center"
+                         style="background-color:#10b981;color:white">
+                        Profile saved successfully
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+<script>
+// Pre-populate form from saved session values using JS (avoids Razor selected="bool" bug)
+(function() {
+    const age     = '@(Model?.Age?.ToString() ?? "")';
+    const sex     = '@Html.Raw(Model?.Sex ?? "")';
+    const filing  = '@Html.Raw(Model?.FilingStatus ?? "")';
+    const hh      = '@Html.Raw(Model?.HouseholdType ?? "")';
+    const contrib = @(Model?.Contribution401k ?? 0);
+
+    if (age)    document.getElementById('inp-age').value    = age;
+    if (sex)    document.getElementById('sel-sex').value    = sex;
+    if (filing) document.getElementById('sel-filing').value = filing;
+    if (hh)     document.getElementById('sel-household').value = hh;
+
+    // 401k contribution buttons
+    const hiddenInput = document.getElementById('inp-401k');
+    const btnContainer = document.getElementById('contrib-btns');
+    [0, 6, 10, 15].forEach(pct => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = pct + '%';
+        btn.className = 'flex-1 py-2 rounded-lg text-sm font-semibold transition-colors';
+        const active = () => Number(hiddenInput.value) === pct;
+        const applyStyle = () => {
+            btn.style.backgroundColor = active() ? 'var(--accent)' : 'var(--muted)';
+            btn.style.color           = active() ? 'white' : 'var(--muted-foreground)';
+            btn.style.border          = '1px solid ' + (active() ? 'var(--accent)' : 'var(--border)');
+        };
+        btn.addEventListener('click', () => {
+            hiddenInput.value = pct;
+            btnContainer.querySelectorAll('button').forEach(b => {
+                b.style.backgroundColor = 'var(--muted)';
+                b.style.color           = 'var(--muted-foreground)';
+                b.style.border          = '1px solid var(--border)';
+            });
+            applyStyle();
+        });
+        applyStyle();
+        btnContainer.appendChild(btn);
+    });
+
+    // Update button styles when contrib matches saved value
+    hiddenInput.value = contrib;
+    btnContainer.querySelectorAll('button').forEach((btn, i) => {
+        const pct = [0, 6, 10, 15][i];
+        btn.style.backgroundColor = pct === contrib ? 'var(--accent)' : 'var(--muted)';
+        btn.style.color           = pct === contrib ? 'white' : 'var(--muted-foreground)';
+        btn.style.border          = '1px solid ' + (pct === contrib ? 'var(--accent)' : 'var(--border)');
+    });
+})();
+</script>
+}

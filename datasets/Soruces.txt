@@ -1,0 +1,192 @@
+# Data Sources & Methodology
+
+This project aggregates publicly available wage, housing, and tax data from federal agencies and industry datasets. Sources were selected based on availability, geographic coverage, update frequency, and consistency across national, state, metropolitan, and county-level comparisons.
+
+Data is periodically updated as newer datasets become available. Unless otherwise noted, the most recent available datasets at the time of development were used.
+
+---
+
+# Wage Data
+
+## U.S. Bureau of Labor Statistics (BLS) — Occupational Employment and Wage Statistics (OEWS)
+
+**Source:**  
+https://www.bls.gov/oes/tables.htm
+
+**Datasets Used:**
+- National Occupational Employment and Wage Estimates
+- State Occupational Employment and Wage Estimates
+- Metropolitan and Nonmetropolitan Area Occupational Employment and Wage Estimates
+
+**Dataset Year:**  
+2024
+
+The 2024 release was the most recent complete dataset available at the time of implementation.
+
+---
+
+# Housing Data
+
+## HUD Fair Market Rent (FMR)
+
+**Source:**  
+https://www.huduser.gov/portal/datasets/fmr.html#2025
+
+Used for regional fair market rent estimates and baseline housing cost comparisons.
+
+---
+
+## Zillow Research Data (ZORI)
+
+**Source:**  
+https://www.zillow.com/research/data/
+
+**Datasets Used:**
+- ZORI (Smoothed): Single Family Residence Time Series ($) — Metro & U.S.
+- ZORI (Smoothed): All Homes Plus Multifamily Time Series ($) — Metro & U.S.
+- ZORI (Smoothed): All Homes Plus Multifamily Time Series ($) — County
+
+These datasets were selected to provide broader rental market coverage and improve comparability between single-family and multifamily housing markets.
+
+---
+
+# Tax Data
+
+## State & Local Sales Tax Rates
+
+**Source:**  
+https://taxfoundation.org/data/all/state/sales-tax-rates/
+
+**Dataset Year:**  
+2026
+
+Used for state and local sales tax calculations and comparisons.
+
+---
+
+## Federal Income Tax Rates & Brackets
+
+**Source:**  
+https://www.irs.gov/filing/federal-income-tax-rates-and-brackets
+
+Used for estimated federal income tax calculations.
+
+## State & Local Tax Bracket & Rates
+
+**Source:**  
+https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/
+
+**Dataset Year:**  
+2026
+
+---
+
+# Notes & Limitations
+
+- Data sources may use different update schedules and methodologies.
+- Geographic boundaries between datasets (metro, county, state, etc.) may not align perfectly.
+- Housing estimates represent market-level averages and may not reflect individual lease prices or local neighborhood conditions.
+- Tax calculations are intended for estimation and comparison purposes only and should not be considered financial or legal advice.
+
+# Internet Data
+
+## BroadbandNow — County Broadband Statistics
+
+**Source:**  
+https://broadbandnow.com/research/county-broadband-statistics
+
+Used for county-level broadband pricing, competition, and coverage data.
+
+---
+
+## BroadbandNow — Home Internet Costs by State
+
+**Source:**  
+https://broadbandnow.com/research/home-internet-costs-by-state
+
+Used for state-level home internet cost comparisons.
+
+---
+
+# Internet Data Notes
+
+- Internet pricing data may vary by provider, service availability, and promotional pricing.
+- County and state broadband datasets may use different update schedules or methodologies.
+
+
+# Mobile Provider Data
+
+Mobile plan pricing was collected directly from major carrier websites, including AT&T, T-Mobile, and Verizon.
+
+Estimated plan pricing was gathered for:
+- 1 line
+- 2 lines
+- 3 lines
+- 4 lines
+- 5 lines
+
+States were assigned a provider based on overall market popularity and regional carrier presence at the time of implementation.
+
+An alternative low-cost comparison sheet was also created using carriers that operate on the same underlying networks:
+- AT&T / Cricket
+- Verizon / Visible
+- T-Mobile / Mint Mobile
+
+This allows for comparisons between traditional major carrier pricing and lower-cost alternatives using similar network infrastructure.
+
+Pricing estimates are intended for comparison purposes only and may vary based on promotions, taxes, fees, device financing, trade-in offers, or plan changes.
+
+# Electricity Data
+
+## U.S. Energy Information Administration (EIA)
+
+**Source:**  
+https://www.eia.gov/electricity/sales_revenue_price/
+
+Used for 2024 average monthly residential electricity consumption data (kWh).
+
+---
+
+## PowerOutage.us — Electricity Rates
+
+**Source:**  
+https://poweroutage.us/electricity-rates
+
+Used for current average residential electricity rates per kWh by state for 2026.
+
+---
+
+# Electricity Data Notes
+
+Average monthly electricity cost estimates were calculated using 2024 residential consumption averages from the EIA combined with current 2026 residential electricity rate estimates from PowerOutage.us.
+
+
+1 ADULT || 2 ADULTS(1 WORKING) || 2 ADULTS(BOTH WORKING)
+0 Children | 1 Child | 2 Children | 3 Children || 0 Children | 1 Child | 2 Children | 3 Children || 0 Children | 1 Child | 2 Children | 3 Children
+
+# Food Cost Data
+
+## MIT Living Wage Calculator
+
+**Source:**  
+https://livingwage.mit.edu/
+
+Used for estimated food cost data and regional living expense comparisons.
+
+The MIT Living Wage Calculator provides localized cost estimates intended to reflect basic household living expenses across different geographic areas.
+
+# Auto Insurance Data
+
+## MoneyGeek — Average Car Insurance Rates by Age and Gender
+
+**Source:**  
+https://www.moneygeek.com/insurance/auto/average-car-insurance-rates-by-age-and-gender/
+
+Used for age and gender-based auto insurance cost estimates and modifier calculations.
+
+The dataset was used to create:
+- State-level baseline insurance estimates
+- Age-based pricing modifiers
+- Gender-based pricing modifiers
+
+Insurance estimates are intended for comparison purposes only and may vary based on driving history, vehicle type, coverage selection, credit profile, provider, and local market conditions.

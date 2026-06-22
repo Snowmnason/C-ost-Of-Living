@@ -1,0 +1,44 @@
+@{
+    ViewData["Title"] = "Home - Cost of Living Calculator";
+}
+
+<div class="flex-1 flex flex-col items-center justify-center px-12 py-8">
+    <div class="w-full max-w-5xl mx-auto space-y-8">
+
+        <!-- Hero -->
+        <div class="text-center space-y-2">
+            <h1 class="text-7xl font-bold tracking-tight">Cost of Living Calculator</h1>
+            <p class="text-2xl" style="color:var(--muted-foreground)">
+                Explore state and county-level expense data across the United States
+            </p>
+        </div>
+
+        <!-- Nav Cards -->
+        <div class="grid grid-cols-2 gap-4">
+            <a href="@Url.Action("Index", "State")"
+               class="rounded-xl p-6 block transition-all hover:shadow-lg"
+               style="background-color:var(--background);border:1px solid var(--border);box-shadow:0 1px 4px rgba(0,0,0,.12);text-decoration:none">
+                <h2 class="text-2xl font-semibold mb-1">State Analysis</h2>
+                <p class="text-lg" style="color:var(--muted-foreground)">
+                    View aggregated expense and income data by state
+                </p>
+            </a>
+            <a href="@Url.Action("Index", "County")"
+               class="rounded-xl p-6 block transition-all hover:shadow-lg"
+               style="background-color:var(--background);border:1px solid var(--border);box-shadow:0 1px 4px rgba(0,0,0,.12);text-decoration:none">
+                <h2 class="text-2xl font-semibold mb-1">County Analysis</h2>
+                <p class="text-lg" style="color:var(--muted-foreground)">
+                    Explore detailed metrics for ~3,000 US counties
+                </p>
+            </a>
+        </div>
+
+        <!-- Sources link -->
+        <div class="text-center">
+            <a href="@Url.Action("Sources", "Home")" class="text-lg hover:underline" style="color:var(--accent)">
+                View data sources and methodology &rarr;
+            </a>
+        </div>
+
+    </div>
+</div>

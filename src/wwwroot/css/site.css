@@ -1,0 +1,338 @@
+/* ── Purple Theme ──────────────────────────────────── */
+
+:root {
+  /* Page background */
+  --bg: #c2b5d8;
+
+  /* Surfaces — light lavender, not pure white */
+  --background: #d4c3ee;
+  --card: #b7a3d4;
+  --card-foreground: #1e1535;
+  --popover: #f2ecfb;
+  --popover-foreground: #1e1535;
+
+  /* Text */
+  --foreground: #1e1535;
+  --muted-foreground: #7059a0;
+
+  /* Muted surfaces */
+  --muted: #e5d9f5;
+
+  /* Borders */
+  --border: #cbb8e8;
+  --input: #d9ccf0;
+  --ring: #9d6ef5;
+
+  /* Accent purple */
+  --accent: #7c3aed;
+  --accent-bg: rgba(124, 58, 237, 0.1);
+  --accent-border: rgba(124, 58, 237, 0.4);
+  --accent-foreground: #ffffff;
+
+  /* Radius */
+  --radius: 0.625rem;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 4px rgba(28, 20, 48, 0.1);
+  --shadow-md: 0 4px 16px rgba(28, 20, 48, 0.14);
+  --shadow-lg: 0 10px 32px rgba(28, 20, 48, 0.18);
+
+  /* Nav */
+  --nav-bg: #1c1430;
+  --nav-border: rgba(255, 255, 255, 0.07);
+
+  /* Table */
+  --table-header-bg: #2c1e4d;
+  --table-header-text: #e8deff;
+
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color-scheme: light;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (min-width: 768px) {
+  :root {
+    font-size: 16px;
+  }
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg);
+  color: var(--foreground);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}
+
+/* Override Bootstrap colors with theme */
+.btn-primary {
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+.btn-primary:hover {
+  background-color: #6d28d9;
+}
+
+.btn:focus, .btn-primary:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.25rem var(--accent-bg);
+}
+
+.card {
+  background-color: var(--background);
+  border-color: var(--border);
+  border-radius: var(--radius);
+}
+
+.card-header {
+  background-color: var(--card);
+  color: var(--card-foreground);
+  border-color: var(--border);
+}
+
+.form-control, .form-select {
+  background-color: var(--input);
+  border-color: var(--border);
+  color: var(--foreground);
+  border-radius: var(--radius);
+}
+
+.form-control:focus, .form-select:focus {
+  background-color: var(--input);
+  border-color: var(--ring);
+  color: var(--foreground);
+  box-shadow: 0 0 0 0.25rem var(--accent-bg);
+}
+
+.form-control::placeholder {
+  color: var(--muted-foreground);
+}
+
+.table {
+  color: var(--foreground);
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) {
+  background-color: rgba(124, 58, 237, 0.05);
+}
+
+.table-hover > tbody > tr:hover {
+  background-color: var(--accent-bg);
+}
+
+.table-sm {
+  font-size: 0.875rem;
+}
+
+.navbar {
+  background-color: var(--nav-bg);
+  border-bottom: 1px solid var(--nav-border);
+}
+
+.navbar-brand {
+  color: var(--accent-foreground) !important;
+  font-weight: 600;
+  font-size: 1.25rem;
+}
+
+.nav-link {
+  color: rgba(232, 222, 255, 0.7) !important;
+  transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+  color: var(--accent-foreground) !important;
+}
+
+.nav-link.active {
+  color: var(--accent) !important;
+}
+
+/* Utility classes */
+.text-muted {
+  color: var(--muted-foreground) !important;
+}
+
+.border-theme {
+  border-color: var(--border) !important;
+}
+
+.bg-theme {
+  background-color: var(--background) !important;
+}
+
+.bg-card {
+  background-color: var(--card) !important;
+}
+
+.shadow-sm {
+  box-shadow: var(--shadow-sm) !important;
+}
+
+.shadow-md {
+  box-shadow: var(--shadow-md) !important;
+}
+
+.shadow-lg {
+  box-shadow: var(--shadow-lg) !important;
+}
+
+/* Hero section */
+.hero {
+  text-align: center;
+  padding: 3rem 1rem;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+  color: var(--foreground);
+}
+
+.hero p {
+  font-size: 1.25rem;
+  color: var(--muted-foreground);
+  margin-bottom: 2rem;
+}
+
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  .hero p {
+    font-size: 1rem;
+  }
+}
+
+/* Grid layout for state/county cards */
+.data-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.data-card {
+  background-color: var(--background);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.data-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+
+.data-card h3 {
+  color: var(--foreground);
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.data-card p {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  margin-bottom: 0;
+}
+
+/* Form styling */
+.form-section {
+  background-color: var(--background);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  color: var(--foreground);
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.form-group small {
+  color: var(--muted-foreground);
+  display: block;
+  margin-top: 0.25rem;
+}
+
+/* Results styling */
+.results-section {
+  background-color: var(--popover);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  margin-top: 2rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.result-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.result-row:last-child {
+  border-bottom: none;
+}
+
+.result-label {
+  color: var(--muted-foreground);
+  font-weight: 500;
+}
+
+.result-value {
+  color: var(--foreground);
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+/* Footer */
+footer {
+  background-color: var(--nav-bg);
+  border-top: 1px solid var(--nav-border);
+  padding: 2rem 0;
+  margin-top: auto;
+  color: rgba(232, 222, 255, 0.7);
+}
+
+footer a {
+  color: var(--accent-foreground);
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}

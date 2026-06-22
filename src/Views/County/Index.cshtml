@@ -1,0 +1,140 @@
+﻿@{
+    ViewData["Title"] = "County-Level Analysis - Cost of Living Calculator";
+    var dataJson    = ViewData["DataJson"]    as string ?? "[]";
+    var jobsJson    = ViewData["JobsJson"]    as string ?? "[]";
+    var profileJson = ViewData["ProfileJson"] as string ?? "{}";
+    var statesJson  = ViewData["StatesJson"]  as string ?? "[]";
+    var foodJson    = ViewData["FoodJson"]    as string ?? "{}";
+    var housingJson = ViewData["HousingJson"] as string ?? "{}";
+}
+
+<div class="flex-1 flex flex-col overflow-hidden">
+
+    <!-- Page header -->
+    <div class="px-4 md:px-10 py-4 md:py-7"
+         style="background-color:var(--background);border-bottom:1px solid var(--border)">
+        <h1 class="text-3xl font-bold tracking-tight">County-Level Analysis</h1>
+        <p class="text-base mt-1.5" style="color:var(--muted-foreground)">
+            Detailed metrics for ~3,000 US counties including metro/non-metro areas
+        </p>
+    </div>
+
+    <!-- Content -->
+    <div class="flex-1 overflow-auto p-4 md:p-8">
+        <div class="w-full space-y-4">
+
+            <!-- Job Search Bar -->
+            <div class="flex flex-col gap-3 p-4 rounded-xl"
+                 style="background-color:var(--background);border:1px solid var(--border)">
+                <div class="flex flex-wrap items-center gap-3">
+                    <span class="text-xs font-semibold whitespace-nowrap" style="color:var(--muted-foreground)">Income Source:</span>
+                    <div class="relative min-w-64" id="job-search-container">
+                        <div id="job-chip" class="hidden items-center gap-2 px-3 py-2 rounded-lg text-sm"
+                             style="background-color:rgba(124,58,237,0.15);border:1px solid rgba(124,58,237,0.4)">
+                            <span id="job-chip-title" class="flex-1 font-medium" style="color:var(--accent)"></span>
+                            <span id="job-chip-code" class="text-xs shrink-0" style="color:var(--muted-foreground)"></span>
+                            <button id="job-clear-btn" class="ml-1 text-xs hover:opacity-100" style="color:var(--muted-foreground);opacity:0.7" title="Clear">x</button>
+                        </div>
+                        <div id="job-input-wrap">
+                            <input type="text" id="job-search-input" autocomplete="off"
+                                   placeholder="Search job title (type 2+ chars)"
+                                   class="w-full px-3 py-2 rounded-lg text-sm focus:outline-none focus:ring-2"
+                                   style="background-color:var(--muted);border:1px solid var(--border);color:var(--foreground)" />
+                            <div id="job-dropdown" class="hidden absolute top-full mt-1 w-full max-h-60 overflow-y-auto rounded-lg shadow-lg z-50"
+                                 style="background-color:#1c1430;border:1px solid rgba(124,58,237,0.4)"></div>
+                        </div>
+                    </div>
+                    <span id="job-default-label" class="text-xs italic" style="color:rgba(232,222,255,0.5)">Default: state minimum wage x 160 hrs/mo</span>
+                </div>
+                <div id="percentile-row" class="hidden flex flex-wrap items-center gap-3">
+                    <span class="text-xs font-medium" style="color:var(--muted-foreground)">Show wage at:</span>
+                    <label class="flex items-center gap-1.5 cursor-pointer"><input type="radio" name="percentile" value="median" checked style="accent-color:var(--accent)"><span class="text-xs">Median</span></label>
+                    <label class="flex items-center gap-1.5 cursor-pointer"><input type="radio" name="percentile" value="pct10" style="accent-color:var(--accent)"><span class="text-xs">10th %ile</span></label>
+                    <label class="flex items-center gap-1.5 cursor-pointer"><input type="radio" name="percentile" value="pct25" style="accent-color:var(--accent)"><span class="text-xs">25th %ile</span></label>
+                    <label class="flex items-center gap-1.5 cursor-pointer"><input type="radio" name="percentile" value="pct75" style="accent-color:var(--accent)"><span class="text-xs">75th %ile</span></label>
+                    <label class="flex items-center gap-1.5 cursor-pointer"><input type="radio" name="percentile" value="pct90" style="accent-color:var(--accent)"><span class="text-xs">90th %ile</span></label>
+                </div>
+            </div>
+
+            <!-- Search + Filter row -->
+            <div class="flex flex-wrap items-center gap-2">
+                <!-- County text search -->
+                <input type="text" id="county-search" placeholder="Search counties..."
+                       list="county-autocomplete-list"
+                       class="px-3 py-2 rounded-lg text-sm focus:outline-none"
+                       style="background-color:var(--muted);border:1px solid var(--border);color:var(--foreground);width:220px">
+                <datalist id="county-autocomplete-list"></datalist>
+                <button id="county-clear-btn" class="hidden px-2 py-1 text-xs rounded-lg border"
+                        style="border-color:var(--border);color:var(--muted-foreground);background-color:var(--background)">x Clear</button>
+
+                <!-- State dropdown filter -->
+                <select id="state-filter"
+                        class="px-3 py-2 rounded-lg text-sm focus:outline-none"
+                        style="background-color:var(--muted);border:1px solid var(--border);color:var(--foreground)">
+                    <option value="">All States</option>
+                </select>
+
+                <button id="filter-btn" onclick="toggleFilter()"
+                        class="px-4 py-2 text-sm font-medium rounded-lg transition-opacity hover:opacity-90"
+                        style="background-color:var(--accent);color:white">Filter Counties</button>
+                <button id="clear-filter-btn" class="hidden px-4 py-2 text-sm rounded-lg border"
+                        style="border-color:var(--border);color:var(--muted-foreground);background-color:var(--background)">Clear Filters</button>
+            </div>
+
+            <!-- Filter panel (state + county checkboxes) -->
+            <div id="filter-panel" class="hidden p-4 rounded-xl space-y-3"
+                 style="background-color:var(--background);border:1px solid var(--border)">
+                <div>
+                    <span class="text-xs font-medium block mb-2" style="color:var(--accent)">Filter by States</span>
+                    <div id="state-checkboxes" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-2 max-h-32 overflow-y-auto"></div>
+                </div>
+            </div>
+
+            <!-- Table -->
+            <div class="w-full overflow-x-auto rounded-xl"
+                 style="background-color:var(--background);border:1px solid var(--border);box-shadow:0 4px 24px rgba(0,0,0,.18)">
+                <table class="w-full text-sm">
+                    <thead class="sticky top-0" style="background-color:var(--table-header-bg);color:var(--table-header-text)">
+                        <tr>
+                            <th class="py-3 text-center text-xs font-semibold uppercase tracking-wide select-none"
+                                style="width:36px;min-width:36px;color:rgba(232,222,255,0.45)">#</th>
+                            <th class="px-4 py-3 text-center text-xs font-semibold uppercase tracking-wide cursor-pointer whitespace-nowrap transition-colors" onclick="sortBy('state')" id="th-state">State</th>
+                            <th class="px-4 py-3 text-center text-xs font-semibold uppercase tracking-wide cursor-pointer whitespace-nowrap transition-colors" onclick="sortBy('county')" id="th-county">County</th>
+                            <th class="px-4 py-3 text-center text-xs font-semibold uppercase tracking-wide cursor-pointer whitespace-nowrap transition-colors" onclick="sortBy('gross')" id="th-gross">Gross Monthly Income</th>
+                            <th class="px-4 py-3 text-center text-xs font-semibold uppercase tracking-wide cursor-pointer whitespace-nowrap transition-colors" onclick="sortBy('net')" id="th-net">Net Income</th>
+                            <th class="px-4 py-3 text-center text-xs font-semibold uppercase tracking-wide cursor-pointer whitespace-nowrap transition-colors" onclick="sortBy('housing')" id="th-housing">Housing Cost</th>
+                            <th class="px-4 py-3 text-center text-xs font-semibold uppercase tracking-wide cursor-pointer whitespace-nowrap transition-colors" onclick="sortBy('electric')" id="th-electric">Electric Cost</th>
+                            <th class="px-4 py-3 text-center text-xs font-semibold uppercase tracking-wide cursor-pointer whitespace-nowrap transition-colors" onclick="sortBy('internet')" id="th-internet">Internet Cost</th>
+                            <th class="px-4 py-3 text-center text-xs font-semibold uppercase tracking-wide cursor-pointer whitespace-nowrap transition-colors" onclick="sortBy('phone')" id="th-phone">Phone Cost</th>
+                            <th class="px-4 py-3 text-center text-xs font-semibold uppercase tracking-wide cursor-pointer whitespace-nowrap transition-colors" onclick="sortBy('car')" id="th-car">Car Insurance Cost</th>
+                            <th class="px-4 py-3 text-center text-xs font-semibold uppercase tracking-wide cursor-pointer whitespace-nowrap transition-colors" onclick="sortBy('food')" id="th-food">Food Cost</th>
+                            <th class="px-4 py-3 text-center text-xs font-semibold uppercase tracking-wide cursor-pointer whitespace-nowrap transition-colors" onclick="sortBy('total')" id="th-total">Total Monthly Expenses</th>
+                            <th class="px-4 py-3 text-center text-xs font-semibold uppercase tracking-wide cursor-pointer whitespace-nowrap transition-colors" onclick="sortBy('remaining')" id="th-remaining">Monthly Remaining</th>
+                        </tr>
+                    </thead>
+                    <tbody id="county-tbody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script src="/js/table-utils.js"></script>
+<script src="/js/job-search.js"></script>
+<script src="/js/state-filter.js"></script>
+<script src="/js/county-index.js"></script>
+<script>
+// Initialize County view with data from server
+initializeCountyView(
+    @Html.Raw(dataJson),    // All county rows
+    @Html.Raw(jobsJson),    // All jobs for search
+    @Html.Raw(profileJson), // User profile
+    @Html.Raw(foodJson),    // Food cost map
+    @Html.Raw(housingJson)  // Housing cost map
+);
+</script>
+}
+
+
+

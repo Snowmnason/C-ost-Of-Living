@@ -1,0 +1,130 @@
+@{
+    ViewData["Title"] = "Data Sources & Methodology";
+}
+
+<div class="px-4 px-md-5 py-4 py-md-5" style="background-color: var(--background); border-bottom: 1px solid var(--border);">
+    <h1 style="font-size: 2.5rem; font-weight: bold; margin-bottom: 1rem;">Data Sources & Methodology</h1>
+    <p style="font-size: 1.125rem; color: var(--muted-foreground); margin: 0.5rem 0;">
+        This project aggregates publicly available wage, housing, and tax data from federal agencies and industry datasets.
+    </p>
+    <p style="font-size: 1.125rem; color: var(--muted-foreground); margin: 0;">
+        Sources were selected based on availability, geographic coverage, update frequency, and consistency across national, state, metropolitan, and county-level comparisons.
+    </p>
+</div>
+
+<div class="p-4 p-md-5" style="flex: 1;">
+    <div style="max-width: 5xl; margin: 0 auto;">
+        <!-- Wage Data -->
+        <div class="mb-4" style="background-color: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;">
+            <button class="w-100 text-start p-4 border-0" style="background-color: transparent; cursor: pointer; font-weight: 600; font-size: 1.125rem;" onclick="toggleAccordion(this)">
+                <span style="color: var(--foreground);">Wage Data</span>
+                <span style="float: right; color: var(--muted-foreground);">▼</span>
+            </button>
+            <div class="accordion-content" style="display: none; padding: 0 1.5rem 1.5rem 1.5rem; border-top: 1px solid var(--border);">
+                <p style="font-weight: 600; color: var(--foreground); margin-bottom: 0.5rem;">U.S. Bureau of Labor Statistics (BLS) — Occupational Employment and Wage Statistics (OEWS)</p>
+                <p style="font-size: 0.875rem; color: var(--muted-foreground); margin: 0.5rem 0;">
+                    <strong>Source:</strong> <a href="https://www.bls.gov/oes/tables.htm" target="_blank" rel="noopener noreferrer" style="color: var(--accent);">https://www.bls.gov/oes/tables.htm</a>
+                </p>
+                <p style="font-size: 0.875rem; color: var(--muted-foreground); margin: 0.5rem 0;"><strong>Datasets:</strong></p>
+                <ul style="font-size: 0.875rem; color: var(--muted-foreground); margin-left: 1.5rem;">
+                    <li>National Occupational Employment and Wage Estimates</li>
+                    <li>State Occupational Employment and Wage Estimates</li>
+                    <li>Metropolitan and Nonmetropolitan Area Occupational Employment and Wage Estimates</li>
+                </ul>
+                <p style="font-size: 0.875rem; color: var(--muted-foreground); margin: 0.5rem 0;"><strong>Year:</strong> 2024 (most recent available)</p>
+                <p style="font-size: 0.875rem; color: var(--muted-foreground); margin: 0;">Percentile wage data (10th, 25th, median, 75th, 90th) enables income comparisons across different skill levels.</p>
+            </div>
+        </div>
+
+        <!-- Housing Data -->
+        <div class="mb-4" style="background-color: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;">
+            <button class="w-100 text-start p-4 border-0" style="background-color: transparent; cursor: pointer; font-weight: 600; font-size: 1.125rem;" onclick="toggleAccordion(this)">
+                <span style="color: var(--foreground);">Housing Data</span>
+                <span style="float: right; color: var(--muted-foreground);">▼</span>
+            </button>
+            <div class="accordion-content" style="display: none; padding: 0 1.5rem 1.5rem 1.5rem; border-top: 1px solid var(--border);">
+                <p style="font-weight: 600; color: var(--foreground); margin-bottom: 0.5rem;">Zillow Rent Index (ZORI) - Multifamily Housing</p>
+                <p style="font-size: 0.875rem; color: var(--muted-foreground); margin: 0.5rem 0;">
+                    <strong>Source:</strong> <a href="https://www.zillow.com/research/data/" target="_blank" rel="noopener noreferrer" style="color: var(--accent);">https://www.zillow.com/research/data/</a>
+                </p>
+                <p style="font-size: 0.875rem; color: var(--muted-foreground); margin: 0.5rem 0;">Provides multifamily rental price data by zip code, metro area, and state.</p>
+                
+                <hr style="border: none; border-top: 1px solid var(--border); margin: 1rem 0;">
+                
+                <p style="font-weight: 600; color: var(--foreground); margin-bottom: 0.5rem;">HUD Fair Market Rent (FMR) - County Data</p>
+                <p style="font-size: 0.875rem; color: var(--muted-foreground); margin: 0.5rem 0;">
+                    <strong>Source:</strong> <a href="https://www.huduser.gov/portal/datasets/lihtc.html" target="_blank" rel="noopener noreferrer" style="color: var(--accent);">U.S. Department of Housing and Urban Development</a>
+                </p>
+                <p style="font-size: 0.875rem; color: var(--muted-foreground); margin: 0;">County-level fair market rents for different bedroom configurations.</p>
+            </div>
+        </div>
+
+        <!-- Food & Groceries -->
+        <div class="mb-4" style="background-color: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;">
+            <button class="w-100 text-start p-4 border-0" style="background-color: transparent; cursor: pointer; font-weight: 600; font-size: 1.125rem;" onclick="toggleAccordion(this)">
+                <span style="color: var(--foreground);">Food & Groceries</span>
+                <span style="float: right; color: var(--muted-foreground);">▼</span>
+            </button>
+            <div class="accordion-content" style="display: none; padding: 0 1.5rem 1.5rem 1.5rem; border-top: 1px solid var(--border);">
+                <p style="font-weight: 600; color: var(--foreground); margin-bottom: 0.5rem;">U.S. Department of Agriculture (USDA) - USDA Food Plans</p>
+                <p style="font-size: 0.875rem; color: var(--muted-foreground); margin: 0.5rem 0;">
+                    <strong>Source:</strong> <a href="https://www.fns.usda.gov/cnpp/usda-food-plans-cost-food-reports" target="_blank" rel="noopener noreferrer" style="color: var(--accent);">https://www.fns.usda.gov/cnpp/</a>
+                </p>
+                <p style="font-size: 0.875rem; color: var(--muted-foreground); margin: 0.5rem 0;">Monthly cost estimates for a nutritious diet by family composition and income level.</p>
+            </div>
+        </div>
+
+        <!-- Tax Data -->
+        <div class="mb-4" style="background-color: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;">
+            <button class="w-100 text-start p-4 border-0" style="background-color: transparent; cursor: pointer; font-weight: 600; font-size: 1.125rem;" onclick="toggleAccordion(this)">
+                <span style="color: var(--foreground);">Tax Data</span>
+                <span style="float: right; color: var(--muted-foreground);">▼</span>
+            </button>
+            <div class="accordion-content" style="display: none; padding: 0 1.5rem 1.5rem 1.5rem; border-top: 1px solid var(--border);">
+                <p style="font-weight: 600; color: var(--foreground); margin-bottom: 0.5rem;">Internal Revenue Service (IRS) - Tax Brackets & Deductions</p>
+                <p style="font-size: 0.875rem; color: var(--muted-foreground); margin: 0.5rem 0;">2024 federal income tax brackets, standard deductions, and FICA rates.</p>
+                
+                <hr style="border: none; border-top: 1px solid var(--border); margin: 1rem 0;">
+                
+                <p style="font-weight: 600; color: var(--foreground); margin-bottom: 0.5rem;">State Tax Commission Websites</p>
+                <p style="font-size: 0.875rem; color: var(--muted-foreground); margin: 0;">State income tax rates and sales tax rates aggregated from official state sources.</p>
+            </div>
+        </div>
+
+        <!-- Utilities -->
+        <div class="mb-4" style="background-color: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;">
+            <button class="w-100 text-start p-4 border-0" style="background-color: transparent; cursor: pointer; font-weight: 600; font-size: 1.125rem;" onclick="toggleAccordion(this)">
+                <span style="color: var(--foreground);">Utilities & Insurance</span>
+                <span style="float: right; color: var(--muted-foreground);">▼</span>
+            </button>
+            <div class="accordion-content" style="display: none; padding: 0 1.5rem 1.5rem 1.5rem; border-top: 1px solid var(--border);">
+                <p style="font-weight: 600; color: var(--foreground); margin-bottom: 0.5rem;">U.S. Energy Information Administration (EIA)</p>
+                <p style="font-size: 0.875rem; color: var(--muted-foreground); margin: 0.5rem 0;">Average residential electricity prices by state.</p>
+                
+                <hr style="border: none; border-top: 1px solid var(--border); margin: 1rem 0;">
+                
+                <p style="font-weight: 600; color: var(--foreground); margin-bottom: 0.5rem;">Industry Average Data</p>
+                <p style="font-size: 0.875rem; color: var(--muted-foreground); margin: 0.5rem 0;">Internet service and car insurance rates aggregated from market surveys.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function toggleAccordion(button) {
+    const content = button.nextElementSibling;
+    const isOpen = content.style.display !== 'none';
+    
+    // Close all accordions
+    document.querySelectorAll('.accordion-content').forEach(el => {
+        el.style.display = 'none';
+        el.previousElementSibling.querySelector('span:last-child').textContent = '▼';
+    });
+    
+    // Open clicked accordion
+    if (!isOpen) {
+        content.style.display = 'block';
+        button.querySelector('span:last-child').textContent = '▲';
+    }
+}
+</script>

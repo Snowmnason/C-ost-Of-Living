@@ -1,0 +1,128 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Cost of Living Calculator</title>
+    <!-- Tailwind Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        accent: '#7c3aed',
+                        foreground: '#1e1535',
+                        background: '#d4c3ee',
+                        card: '#b7a3d4',
+                        muted: '#e5d9f5',
+                        border: '#cbb8e8',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+
+        :root {
+            --bg: #c2b5d8;
+            --background: #d4c3ee;
+            --card: #b7a3d4;
+            --card-foreground: #1e1535;
+            --foreground: #1e1535;
+            --muted-foreground: #7059a0;
+            --muted: #e5d9f5;
+            --border: #cbb8e8;
+            --input: #d9ccf0;
+            --ring: #9d6ef5;
+            --accent: #7c3aed;
+            --accent-bg: rgba(124, 58, 237, 0.1);
+            --accent-border: rgba(124, 58, 237, 0.4);
+            --nav-bg: #1c1430;
+            --nav-border: rgba(255, 255, 255, 0.07);
+            --table-header-bg: #2c1e4d;
+            --table-header-text: #e8deff;
+            --radius: 0.625rem;
+            --shadow-sm: 0 1px 4px rgba(28, 20, 48, 0.1);
+            --shadow-md: 0 4px 16px rgba(28, 20, 48, 0.14);
+            --shadow-lg: 0 10px 32px rgba(28, 20, 48, 0.18);
+            font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+            font-size: 14px;
+        }
+
+        html, body { width: 100%; min-height: 100%; overflow-x: hidden; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--foreground);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, h4, h5, h6 { color: var(--foreground); font-weight: 600; line-height: 1.25; }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(124, 58, 237, 0.28); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(124, 58, 237, 0.5); }
+
+        * { border-color: var(--border); }
+
+        /* Table row alternating colors matching React exactly */
+        .col-row-even { background-color: transparent; }
+        .col-row-odd  { background-color: #72648e64; }
+    </style>
+</head>
+<body>
+    <nav class="sticky top-0 z-50 overflow-x-auto" style="background-color: var(--nav-bg); border-bottom: 1px solid var(--nav-border); box-shadow: 0 2px 12px rgba(15, 9, 30, 0.3);">
+        <div class="px-4 md:px-14 flex items-center justify-between h-14 min-w-max md:min-w-0">
+            <div class="flex items-center gap-2 md:gap-8 flex-nowrap">
+                <div class="flex gap-1 md:gap-3 flex-nowrap" id="nav-links">
+                    <a asp-controller="Home" asp-action="Index"
+                       class="px-3 md:px-6 h-14 flex items-center text-xs md:text-sm font-medium transition-colors whitespace-nowrap nav-link"
+                       data-path="/">Home</a>
+                    <a asp-controller="State" asp-action="Index"
+                       class="px-3 md:px-6 h-14 flex items-center text-xs md:text-sm font-medium transition-colors whitespace-nowrap nav-link"
+                       data-path="/state">State</a>
+                    <a asp-controller="County" asp-action="Index"
+                       class="px-3 md:px-6 h-14 flex items-center text-xs md:text-sm font-medium transition-colors whitespace-nowrap nav-link"
+                       data-path="/county">County</a>
+                    <a asp-controller="Home" asp-action="Profile"
+                       class="px-3 md:px-6 h-14 flex items-center text-xs md:text-sm font-medium transition-colors whitespace-nowrap nav-link"
+                       data-path="/home/profile">Profile</a>
+                    <a asp-controller="Home" asp-action="Sources"
+                       class="px-3 md:px-6 h-14 flex items-center text-xs md:text-sm font-medium transition-colors whitespace-nowrap nav-link"
+                       data-path="/sources">Sources</a>
+                </div>
+            </div>
+            <a href="https://www.twitch.tv/mrsnowmanman" target="_blank" rel="noopener noreferrer"
+               class="text-xs md:text-base font-medium transition-opacity hover:opacity-100 ml-4 md:ml-0 whitespace-nowrap"
+               style="color: rgba(232, 222, 255, 0.3);">
+                By Snowmanson
+            </a>
+        </div>
+    </nav>
+
+    <main class="flex-1 flex flex-col overflow-hidden">
+        @RenderBody()
+    </main>
+
+    <script src="~/js/col-calculator.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+
+    <script>
+        // Active nav link highlighting matching React's isActive logic
+        (function () {
+            const path = window.location.pathname.toLowerCase();
+            document.querySelectorAll('.nav-link').forEach(function (link) {
+                const lp = link.dataset.path;
+                const active = lp === '/' ? path === '/' : path.startsWith(lp);
+                link.style.color = active ? '#c084fc' : 'rgba(232, 222, 255, 0.6)';
+                link.style.borderBottom = active ? '2px solid #c084fc' : '2px solid transparent';
+            });
+        })();
+    </script>
+</body>
+</html>
