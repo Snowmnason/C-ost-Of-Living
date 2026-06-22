@@ -1,4 +1,3 @@
-http://localhost:5112/
 # Cost of Living Calculator 
 
 An interactive tool for comparing cost of living across US states and counties. Analyze how your take-home income stacks against real expenses including housing, food, utilities, and taxes—all adjusted for your job, location, and financial situation.
